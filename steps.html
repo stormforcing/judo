@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ju Jitsu Steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --text: #1a1523;
+    --muted: #5c5366;
+    --line: rgba(26, 21, 35, 0.12);
+    --paper: rgba(255, 255, 255, 0.92);
+    --ink: #1a1523;
+    --accent: #c1121f;
+    --accent-soft: #ffe3e5;
+    --belt: #ffffff;
+    --glow: rgba(193, 18, 31, 0.28);
+    --wash-a: #ffe8d6;
+    --wash-b: #ffd6e0;
+    --wash-c: #d8f3dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 80% 50% at 10% -10%, var(--wash-a), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 100% 0%, var(--wash-b), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, var(--wash-c), transparent 55%),
+      linear-gradient(165deg, #fff8f0 0%, #f3eef8 45%, #e8f6f1 100%);
+    background-attachment: fixed;
+  }
+
+  main {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px 16px 40px;
+  }
+
+  .panel {
+    background: var(--paper);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(40, 20, 60, 0.08);
+  }
+
+  nav {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+  }
+
+  label span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  select {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .steps-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .move-title {
+    margin: 0 0 14px;
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: clamp(1.55rem, 5.5vw, 2.1rem);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -4px 0 16px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: color-mix(in srgb, var(--accent) 80%, #000);
+  }
+
+  .pill i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--belt);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    counter-reset: step;
+  }
+
+  ol li {
+    position: relative;
+    counter-increment: step;
+    padding: 14px 14px 14px 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent-soft), #fff);
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.4;
+    animation: rise 0.35s ease both;
+  }
+
+  ol li:nth-child(1) { animation-delay: 0.02s; }
+  ol li:nth-child(2) { animation-delay: 0.06s; }
+  ol li:nth-child(3) { animation-delay: 0.1s; }
+  ol li:nth-child(4) { animation-delay: 0.14s; }
+  ol li:nth-child(5) { animation-delay: 0.18s; }
+  ol li:nth-child(6) { animation-delay: 0.22s; }
+  ol li:nth-child(n+7) { animation-delay: 0.26s; }
+
+  ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: 1.15rem;
+    color: #fff;
+    background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+    box-shadow: 0 6px 14px var(--glow);
+  }
+
+  .empty {
+    margin: 0;
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 700px) {
+    main { padding: 32px 28px 48px; }
+    .panel { padding: 20px; }
+    nav {
+      grid-template-columns: 1fr 1fr 1.55fr;
+      align-items: end;
+    }
+    ol li { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <nav aria-label="Colour, tag, move">
+      <label>
+        <span>Colour</span>
+        <select id="colour"></select>
+      </label>
+      <label>
+        <span>Tag</span>
+        <select id="tag"></select>
+      </label>
+      <label>
+        <span>Move</span>
+        <select id="move"></select>
+      </label>
+    </nav>
+
+    <section class="steps-panel" aria-live="polite">
+      <h2 class="move-title" id="title">Select a move</h2>
+      <div class="meta" id="meta"></div>
+      <div id="steps"></div>
+    </section>
+  </div>
+</main>
+<script>
+const DATA = [{"colour":"White","tags":[{"name":"White Two","moves":[{"title":"Judo – Major Hip Throw (O Goshi)","steps":["Left hand grab left sleeve","Right hand round back, grab below shoulder","Really hold person tight to body","Do not pull person over your shoulder"]},{"title":"Front Bearhug, Arms Free","steps":["Both hands push chin (both together)","Hook right leg and sweep"]},{"title":"Front Bearhug, Arms Pinned","steps":["Headbutt, stamp, chop","Ogashi throw"]},{"title":"Front Strangle","steps":["Left forearm pushes foream into centre","Right hand on chin","Twist chin other way to arm + step back","Pull with his momentum (his strangle push)"]},{"title":"Back Strangle","steps":["Turn to attacker, left hand block","Right fist to the nuts","Turn over right arm and lock","Slip hand to a second lock"]}]},{"name":"White Three","moves":[{"title":"Judo – One-Arm Shoulder Throw (Ippon Seoi Nage)","steps":["Left arm hooks under left arm (grab high)","Hips out to the right","Bend your knees and throw"]},{"title":"Rear Bearhug, Arms Free","steps":["Lock elbow in","Head butt, kick","Peel left finger","Grab right hand, push to chest","Turn on spot","Keeping hands close to chest"]},{"title":"Rear Bearhug, Arms Pinned","steps":["Drop posture (bend knees)","Put arms out in front","Twist inwards 180 degrees","C Hard","Grab right sleeve","Right arm wraps his arm","Do 1 arm shoulder throw"]},{"title":"Wall Strangle","steps":["Pull left arm down with left hand","Step out with left leg","Right uppercut","Right elbow to left hand side x 3","Grab belt on trousers","Slam head into wall a few times","Right leg sweep"]},{"title":"Rear Bar Choke","steps":["Both hands pull down on arms","Left elbow to chest","Left hand grabs right hand","Turn under to floor lock"]}]}]},{"colour":"Red","tags":[{"name":"Red One","moves":[{"title":"Judo – Two Arm Shoulder Throw","steps":["Left arm grams his gi at right elbow, list the arm up","Turn anti clockwise and get right elbow under his left arm","Turn to 180 degrees, both facing same way and throw with lift"]},{"title":"One Lapel","steps":["Left hand grabs right wrist","Right uppercut + big Left Step Back","Right chop left arm","Left foot steps behind head","Lock on right arm (vertical) think it’s a twist"]},{"title":"Two Lapels","steps":["Left hand block","Right hand slap","Right hand catches left hand, twist into a lock","Left hand on elbow while pushing to the ground"]},{"title":"Front Hair Pull","steps":["Left foot back","1 hand by attacker","Kick to the knee","Walk away, bring my head down(I think), while pulling his hand","Press with both hands on his knuckles"]},{"title":"Back Hair Pull","steps":["1 hand by attacker","Left elbow to the stomach","Both hands hold his right hand, turn about 90 degrees","Get him into a vertical lock, his arm is now L shaped","Now put right hand on his elbow and walk backwards to floor lock"]}]},{"name":"Red Two","moves":[{"title":"Seoi Otoshi - Judo Shoulder Drop","steps":["Left hand grabs right sleeve","Right elbow goes under right armpit","Right leg steps behind right leg","Bend both knees (lowers body) and pull him over on top"]},{"title":"One Wrist Held - Right to Right","steps":["Attacker grabs right wrist with right hand","Left hand block face - point hand up","While pulling right hand to my body","Turning kick to chest","Right hand does a clockwise twist and grabs wrist","Left hand grabs his left elbow (but underneath)","Big left step and push the elbow over his head and do a floor lock"]},{"title":"One Wrist Held - Right to Left","steps":["Left hand grab wrist + Step left leg 45 degrees forward/left","Right Uppercut + Step right leg 45 degrees forward/left","And karate chop his right arm in his elbow joint","Open a jar of onions"]},{"title":"Both Wrists Held From the Front","steps":["Step left foot back a little, right kick","Left hand let go and grab right side of wrist","Wrap right elbow around his left arm then pull his arm to my chest (tap)","Bring arm to floor and lock"]},{"title":"Both Wrists Held From Behind","steps":["Drop posture (bend knees) and butterfly twist with arms","Left arm grabs right arm (just above elbow - think)","Morte Seoi Nage (Judo – Two Arm Shoulder Throw)","Left arm grams his gi at right elbow, list the arm up","Turn anti clockwise and get right elbow under his left arm","Turn to 180 degrees, both facing same way and throw with lift"]}]},{"name":"Red Three","moves":[{"title":"Tani Otoshi - Judo Valley Drop","steps":["Attackers left hand grabs my right sleeve","And puts his right elbow under my right arm","Put my foot behind his left heel","Right foot to the side of his foot(think)","Get arm round his waist","Sit down"]},{"title":"Front Head Lock","steps":["Move right leg right in between his legs","Put both hands around his thighs and pinch","Pull on both legs and drop him","Finish him"]},{"title":"Side Head Lock","steps":["Stand up and extend left arm to put lock on face","Turn 90 degrees while pushing to the floor with left hand","While using a hammer punch to his solaplexes"]},{"title":"Side Head Lock With Punch to Face","steps":["Use right palm to block his punch","Put my foot behind his left heel","Sit down"]},{"title":"Full Nelson","steps":["Pull him up by using forearms to lift his arms","Right stamp on right foot","Peel left hand out","Grab right wrist","Walk out and turn 180 degrees clockwise","Push into arm lock while putting left hand on elbow"]}]},{"name":"Yellow","moves":[{"title":"Juji Gatame - Judo Cross Leg Arm Lock","steps":["Shift bum out to the right","Use left arm to wrap his right arm from inside","Left leg kick his right knee out","Put right arm on his shoulder","Left arm grabs right arm","Lean back"]},{"title":"Floor Strangle – Uke on Top","steps":["Pull knees into his bum","Pull right fist to his leg","Bridge him off to the left","Put knuckle inside his leg and push/bend his lower leg"]},{"title":"Floor Strangle – Uke Between Legs","steps":["Lie on back with legs open","Attacker kneels in between your legs and 2 hand strangle","Bend knees and grab his body with your knees","Move upper body to the right","Turn the right leg/knee 90 degrees CCW and push knee against his body","(stops him moving forward)","Use my left come from left and swoop under his right arm","This removes the right strangle","Then left hand grabs his right tricep tight","Left foot kicks his right knee and turn him to the right (drop)","Optional arm lock in video"]},{"title":"Floor Strangle – Arms Trapped","steps":["Pull","End - Squeeze arms together"]},{"title":"Floor Strangle – Uke at Side","steps":["Pull"]},{"title":"Floor Strangle – Arms Pinned on Floor","steps":["Attacker hold your wrists and pins your arms","While moving your head to the right","Swoop you arms in a circle forward"]}]}]},{"colour":"Yellow","tags":[{"name":"Yellow One","moves":[{"title":"O Uchi Gari – Major Inner Reaping","steps":["Left hand hold sleeve and right hand holds lapel","Step left sideways","Step right back and pull his right side","Move right foot slightly forward and raise foot onto ball and push","This raises his left foot and shifts his weight to his right foot","Right leg sweeps left foot"]},{"title":"Cosh Shoman","steps":["Point right hand up, left hand below right and up","Cosh slides over hand","Then grab his arm with both hands","Get him down into an arm lock"]},{"title":"Wrist Cosh Shoman","steps":["Left hand block the cosh arm","Right arm comes under, biceps touches his arm","Left hand grabs his forearm","Flip him over shoulder - around the clock"]},{"title":"Lapel Cosh Shoman","steps":["Push hands up and grab his wrist with both hands","Bring both hands while turning body CW 180 degrees","Wrap left elbow around his elbow and lock - (Waki Katame)","Then push him down onto ground and lock"]},{"title":"Pull Around Cosh Shoman","steps":["Attacker stands from behind","Left hand on right shoulder pulls you around","Turn CW, hand in the air and use both palms to parry his arm","Do full turn then takedown","Bum to bum gradually pull him down while still turning"]}]},{"name":"Yellow Two","moves":[{"title":"Ko Uchi Gari – Minor Inner Reaping","steps":[]},{"title":"Cosh Yokoman","steps":["Use left palm to block right arm","Turn CCW 180 degrees","Elbow under arm"]},{"title":"Wrist Cosh Yokoman","steps":[]},{"title":"Lapel Cosh Yokoman","steps":[]},{"title":"Pull Around Cosh Yokoman","steps":[]}]},{"name":"Yellow Three","moves":[{"title":"Uki Goshi – Floating Hip","steps":[]},{"title":"Glass to Face","steps":[]},{"title":"Wrist Glass to Face","steps":[]},{"title":"Lapel Glass to Face","steps":["Lean right + left arm CCW wrap around right arm","Right hand on left shoulder","Grab bicep","Left foot step back and take down"]},{"title":"Pull Around Glass to Face","steps":["Duck & Turn","Standard pull around"]}]},{"name":"Orange","moves":[{"title":"Harai Goshi – Sweeping Hip","steps":[]},{"title":"Knife to Stomach","steps":["Turn to the right and grab wrist with left hand","Pull him further or to the right (Is this right foot back )","Left step back and flick wrist over","Keep low"]},{"title":"Wrist Knife to Stomach","steps":["Open both palms","Turn body 90 degrees CW","Both hands grab","He pulls back","DO 360 and stab in stomach","The continue the move into and arm lock and takedown"]},{"title":"Lapel Knife to Stomach","steps":["Cross pointed sharp block","grab wrists and turn arm over CW","Front kick","Takedown"]},{"title":"Pull Around Knife to Stomach","steps":["Turn 180 CW","Deflect with right hand","Left arm over elbow","Right hand lift wrist up into lock"]}]}]},{"colour":"Orange","tags":[{"name":"Orange One","moves":[{"title":"Kata Ha Jime - Single Wing Strangle","steps":["Left Hand does bar choke with thumb under collar","Right wrist lifts left arm in circle, forearm squeezes back of neck"]},{"title":"Fore Arm(R) Attack","steps":["Right foot step right + Left palm slap pushes elbow while body twists fully to the right","Right hook to the chest, uppercut","Right hand under right wrist, push elbow to floor"]},{"title":"Back Elbow(R) Attack","steps":["Cat jump left and palm block and grabs elbow","Left hook to the back","Left knee push right knee","Kata Ha Jime (Strangle)"]},{"title":"Back Fist(R) Attack","steps":["Right hand block","Left palm break","Left side kick to back of knee"]},{"title":"Palm Heel Attack","steps":["Step back on left and double grab on wrist","Forward with left leg and left elbow over arm","Forward with right leg and do a Wake Katame","Push his wrist up","Take down"]}]},{"name":"Orange Two","moves":[{"title":"Waki Gatame - Judo Arm Pit Arm Lock","steps":[]},{"title":"Kick(R) To Head","steps":["Lying down, start rolling to the left","Left hand palm up point towards him","Wrap left arm around right leg","Right arm wraps right leg from other side","Roll over, then strike"]},{"title":"Kick To Ribs","steps":["Lying down, roll 45 degrees onto left arm","Keep left arm tight against body","As he attacks push into it","Left hand palm up hooks CCW around left leg","Right hammer fist strike","Kick to head","Step right foot over body","Fold knees"]},{"title":"Kick To Groin","steps":["Knees bent close","Rolls sideways","Block kick with feet soles","Left instep holds right ankle","Right heel kick to back of knee","Keep right angle in crook of knee","Move left over his body, then push body over foot to squeeze"]},{"title":"Stamp On Head","steps":["As he comes for stamp","Under hook with left hand and roll","Punch to groin","Put right elbow behind knee joint and oull him down","Fold left leg over my elbow"]}]},{"name":"Orange Three","moves":[{"title":"Ude Garami - Judo Bent Arm Lock","steps":["Kneel with chest over body","Left hand grabs lowest arm","Right hand comes under arm","Right & left hand twist forward + pull on left hand","NOT SURE Think need to lift right hand slightly"]},{"title":"Tai Otoshi - Judo Body Drop","steps":["Both hands grab right sleeve","Turn 180, left foot to left foot","Left foot right next to outside left foot","Right foot right next to outside right foot","Flip over at side"]},{"title":"Knife Shoman","steps":["Just like Cosh Shoman - Palm Parry Grab Spin","Point right hand up, left hand below right and up","Cosh slides over hand","Then grab his arm with both hands","Get him down into an arm lock"]},{"title":"Knife Yokoman","steps":["Step back 2x2 times,","While left hand, inside grab block","Then right hand also grabs","Turn his arm to the right 90 degree","Pull his arm back over my bicep into V lock","Pull arm over head onto my other side","Right arm grabd his wrist and pull down to floor"]},{"title":"Knife Slash Across Throat","steps":["Let knife pass to left","Right palm block to elbow - Slide to wrist","Or double block","Left knee to back of his right knee","Left palm to right cheek or dummy punch","Left hand grabs my right wrist (Left arm goes under his arm)","Bend his arm down to left - takedown knife to throat"]},{"title":"Dagger Shoman","steps":["Left high palm block + uppercut @(maybe to chest)","Place right forearm behind his","Push on right hand + pull on left (Suck Thumb) - takedown"]},{"title":"Dagger Yokoman","steps":["Double block - Double backfist","Right arm under arm - break knife","Head bob under his arm","Left hand on his inside elbow","Push left - pull right","Take down - Knee into arm"]}]}]},{"colour":"Green","tags":[{"name":"Green One","moves":[{"title":"Straight Punch To Face","steps":["Step Front Left + Right knife edge block","Grab right arm above elbow","Right side kick to back of knee","Juji Jime – Judo Cross Choke"]},{"title":"Side Hook Punch To Face","steps":[]},{"title":"Double Punch To Head Left & Right Punch","steps":[]},{"title":"Double Grab And Head Butt","steps":[]},{"title":"Juji Jime – Judo Cross Choke","steps":[]},{"title":"Translate Kansetsu Waza – Joint Lock Techniques","steps":[]}]},{"name":"Green Two","moves":[{"title":"Lapel Knife Shoman","steps":[]},{"title":"Lapel Knife Yokoman","steps":[]},{"title":"Lapel Lunge To Face","steps":[]},{"title":"Lapel Dagger Shoman","steps":[]},{"title":"Lapel Dagger Yokoman","steps":[]},{"title":"Pull Around Dagger Shoman","steps":[]},{"title":"Pull Around Dagger Yokoman","steps":[]},{"title":"Muni Gatame – Judo Cross Chest Hold","steps":[]},{"title":"Translate Tachi Waza – Standing Techniques","steps":[]}]},{"name":"Green Three","moves":[{"title":"Ikkyo, Nikyo & Sankyo – Aikido","steps":[]},{"title":"First 8 Kneeling Kime-No-Kata","steps":[]},{"title":"Tsukkomi – Knife To Stomach","steps":[]},{"title":"Kiri Komi – Downward Strike To Head","steps":[]},{"title":"Yoko Tsuki – Knife Thrust From Side","steps":[]}]},{"name":"Blue","moves":[{"title":"2 Player Multi Attacks","steps":[]},{"title":"Two In Front","steps":[]},{"title":"Wrists And Arms Held","steps":[]},{"title":"One In Front & One Behind","steps":[]},{"title":"One Holding From Behind & One In Front","steps":[]},{"title":"Tate Shiho Gatame – Judo Lengthways Four Quarters","steps":[]},{"title":"Translate Randori – Practice","steps":[]}]}]}];
+
+const THEMES = {
+  White: {
+    accent: "#4a5568",
+    soft: "#edf2f7",
+    belt: "#f8fafc",
+    glow: "rgba(74, 85, 104, 0.25)",
+    washA: "#e2e8f0",
+    washB: "#fce7f3",
+    washC: "#dbeafe"
+  },
+  Red: {
+    accent: "#c1121f",
+    soft: "#ffe3e5",
+    belt: "#e11d48",
+    glow: "rgba(193, 18, 31, 0.3)",
+    washA: "#ffe4e6",
+    washB: "#fecdd3",
+    washC: "#ffedd5"
+  },
+  Yellow: {
+    accent: "#b45309",
+    soft: "#fef3c7",
+    belt: "#fbbf24",
+    glow: "rgba(180, 83, 9, 0.28)",
+    washA: "#fde68a",
+    washB: "#fed7aa",
+    washC: "#fce7f3"
+  },
+  Orange: {
+    accent: "#c2410c",
+    soft: "#ffedd5",
+    belt: "#fb923c",
+    glow: "rgba(194, 65, 12, 0.28)",
+    washA: "#fdba74",
+    washB: "#fecaca",
+    washC: "#fde68a"
+  },
+  Green: {
+    accent: "#047857",
+    soft: "#d1fae5",
+    belt: "#10b981",
+    glow: "rgba(4, 120, 87, 0.28)",
+    washA: "#a7f3d0",
+    washB: "#bbf7d0",
+    washC: "#bae6fd"
+  },
+  Blue: {
+    accent: "#1d4ed8",
+    soft: "#dbeafe",
+    belt: "#3b82f6",
+    glow: "rgba(29, 78, 216, 0.28)",
+    washA: "#bfdbfe",
+    washB: "#c7d2fe",
+    washC: "#a5f3fc"
+  }
+};
+
+const colourEl = document.getElementById("colour");
+const tagEl = document.getElementById("tag");
+const moveEl = document.getElementById("move");
+const titleEl = document.getElementById("title");
+const stepsEl = document.getElementById("steps");
+const metaEl = document.getElementById("meta");
+const rootEl = document.documentElement;
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fillOptions(select, items, labelFn) {
+  select.innerHTML = items
+    .map((item, i) => '<option value="' + i + '">' + escapeHtml(labelFn(item)) + "</option>")
+    .join("");
+}
+
+function currentBelt() {
+  return DATA[Number(colourEl.value)] || DATA[0] || null;
+}
+
+function currentTag() {
+  const belt = currentBelt();
+  if (!belt) return null;
+  return belt.tags[Number(tagEl.value)] || belt.tags[0] || null;
+}
+
+function currentMove() {
+  const tag = currentTag();
+  if (!tag) return null;
+  return tag.moves[Number(moveEl.value)] || tag.moves[0] || null;
+}
+
+function applyTheme(colourName) {
+  const theme = THEMES[colourName] || THEMES.Red;
+  rootEl.style.setProperty("--accent", theme.accent);
+  rootEl.style.setProperty("--accent-soft", theme.soft);
+  rootEl.style.setProperty("--belt", theme.belt);
+  rootEl.style.setProperty("--glow", theme.glow);
+  rootEl.style.setProperty("--wash-a", theme.washA);
+  rootEl.style.setProperty("--wash-b", theme.washB);
+  rootEl.style.setProperty("--wash-c", theme.washC);
+}
+
+function renderColours() {
+  fillOptions(colourEl, DATA, (b) => b.colour);
+}
+
+function renderTags() {
+  const belt = currentBelt();
+  const tags = belt ? belt.tags : [];
+  fillOptions(tagEl, tags, (t) => t.name);
+  tagEl.disabled = tags.length === 0;
+}
+
+function renderMoves() {
+  const tag = currentTag();
+  const moves = tag ? tag.moves : [];
+  fillOptions(moveEl, moves, (m) => m.title);
+  moveEl.disabled = moves.length === 0;
+}
+
+function renderSteps() {
+  const belt = currentBelt();
+  const tag = currentTag();
+  const move = currentMove();
+
+  applyTheme(belt ? belt.colour : "Red");
+
+  if (!move) {
+    titleEl.textContent = "Select a move";
+    metaEl.innerHTML = "";
+    stepsEl.innerHTML = '<p class="empty">No steps yet.</p>';
+    return;
+  }
+
+  titleEl.textContent = move.title;
+  metaEl.innerHTML =
+    '<span class="pill"><i></i>' + escapeHtml(belt ? belt.colour : "") + "</span>" +
+    '<span class="pill">' + escapeHtml(tag ? tag.name : "") + "</span>";
+
+  if (!move.steps.length) {
+    stepsEl.innerHTML = '<p class="empty">No steps yet.</p>';
+    return;
+  }
+
+  stepsEl.innerHTML =
+    "<ol>" +
+    move.steps.map((s) => "<li>" + escapeHtml(s) + "</li>").join("") +
+    "</ol>";
+}
+
+function refreshAll(resetTag, resetMove) {
+  if (resetTag) {
+    renderTags();
+    tagEl.value = "0";
+  }
+  if (resetMove) {
+    renderMoves();
+    moveEl.value = "0";
+  }
+  renderSteps();
+}
+
+colourEl.addEventListener("change", function () {
+  refreshAll(true, true);
+});
+tagEl.addEventListener("change", function () {
+  refreshAll(false, true);
+});
+moveEl.addEventListener("change", function () {
+  refreshAll(false, false);
+});
+
+renderColours();
+colourEl.value = "0";
+refreshAll(true, true);
+</script>
+</body>
+</html>
